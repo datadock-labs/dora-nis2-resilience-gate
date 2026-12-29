@@ -1,0 +1,75 @@
+name: "DORA & NIS2 ICT Subprocessor & Resilience Gate"
+description: "Offline EU DORA (RoI B_05.01), NIS2 & EU Data Act ICT subprocessor & resilience gate. Zero deps, zero egress, SARIF 2.1.0."
+author: "DataDock Labs"
+
+branding:
+  icon: activity
+  color: orange
+
+inputs:
+  path:
+    description: "Directory to scan relative to workspace root (or absolute path)."
+    required: false
+    default: "."
+  vendor-register:
+    description: "Optional path to an approved ICT vendor register JSON file (e.g. 'dora-vendors.json')."
+    required: false
+    default: ""
+  fail-on:
+    description: "Failure threshold: 'error', 'warning', or 'none'."
+    required: false
+    default: "error"
+  strict:
+    description: "Fail on warnings as well as errors ('true' or 'false')."
+    required: false
+    default: "false"
+  config:
+    description: "Optional path to a .datadock-policy.json configuration file."
+    required: false
+    default: ""
+  disable-rules:
+    description: "Comma-separated list of rule IDs to disable (e.g. 'DORA-006,DORA-007')."
+    required: false
+    default: ""
+  sarif-file:
+    description: "Optional output path for SARIF 2.1.0 report (e.g. 'dora.sarif')."
+    required: false
+    default: ""
+  csv-file:
+    description: "Optional output path for RFC 4180 CSV findings report."
+    required: false
+    default: ""
+  json-file:
+    description: "Optional output path for deterministic SHA-256 JSON report envelope."
+    required: false
+    default: ""
+  roi-file:
+    description: "Optional output path for DORA Register of Information (B_05.01) export (.csv or .json)."
+    required: false
+    default: ""
+  write-summary:
+    description: "Write a Markdown summary table and SHA-256 digest to GITHUB_STEP_SUMMARY ('true' or 'false')."
+    required: false
+    default: "true"
+
+outputs:
+  status:
+    description: "Gate result status: 'pass' or 'fail'."
+  vendors-discovered:
+    description: "Total count of unique third-party ICT providers discovered."
+  unregistered-vendors:
+    description: "Count of discovered third-party ICT providers missing from the approved vendor register."
+  errors:
+    description: "Total count of error-level findings."
+  warnings:
+    description: "Total count of warning-level findings."
+  total:
+    description: "Total count of findings across all severities."
+  sarif-file:
+    description: "Path to the generated SARIF 2.1.0 report file, if written."
+  roi-file:
+    description: "Path to the generated DORA RoI B_05.01 file, if written."
+
+runs:
+  using: "node24"
+  main: "bin/action-entry.mjs"

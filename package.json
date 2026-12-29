@@ -1,0 +1,52 @@
+{
+  "name": "@datadock-labs/dora-nis2-resilience-gate",
+  "version": "1.0.0",
+  "description": "Offline EU DORA (Reg. (EU) 2022/2554 RoI B_05.01), NIS2 & EU Data Act ICT subprocessor discovery and operational resilience gate. Zero deps, zero egress.",
+  "type": "module",
+  "license": "MIT",
+  "author": "DataDock Labs",
+  "engines": {
+    "node": ">=18"
+  },
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "bin": {
+    "dora-nis2-gate": "./bin/cli.mjs"
+  },
+  "files": [
+    "bin",
+    "src",
+    "action.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "dora",
+    "nis2",
+    "eu-data-act",
+    "ict-risk",
+    "register-of-information",
+    "b-05-01",
+    "subprocessor",
+    "resilience",
+    "vendor-risk",
+    "sarif",
+    "github-action",
+    "zero-dependencies"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/datadock-labs/dora-nis2-resilience-gate.git"
+  },
+  "homepage": "https://datadock-labs.github.io/",
+  "bugs": {
+    "url": "https://datadock-labs.github.io/support.html"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}
